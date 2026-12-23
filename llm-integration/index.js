@@ -17,7 +17,16 @@ const llm = new ChatGroq({
 while(true){
     let userInput = await readLine.question("Enter your message: ");
 
-    const response = await llm.stream(userInput);
+    const response = await llm.stream([
+        {
+            role: "user",
+            content: userInput,
+        },
+    ]);
 
-    console.log(response.content);
+    for await ( const chunk of response){
+       process.stdout.write(chunk.content);
+    }
+
+    process.stdout.write("\n");
 }
